@@ -383,6 +383,17 @@ tramway_title text: 'Title'
 ## UI Primitives
 
 - Use `tramway_navbar` for every navbar or primary navigation block unless the existing Tramway component API explicitly requires another Tramway Navbar invocation form. Do not use raw `<nav>` markup, do not use `<div>`/link groups styled as navbars, and do not build custom navbar components for standard navigation.
+- Navbar brand (Tramway branch `5.0.0.1` and later): the brand title and icon are set with `config.navbar` in `config/initializers/tramway.rb`, not with CSS hacks and not by copying Tramway's layout:
+  ```ruby
+  Tramway.configure do |config|
+    config.navbar = {
+      title: 'My App',               # brand title (Tramway's own layout falls back to 'Tramway')
+      icon: 'fa-solid fa-heart',     # Font Awesome 6 classes shown instead of the title's first letter
+      title_link: '/'                # optional, default '/'
+    }
+  end
+  ```
+  Explicit `tramway_navbar title:/icon:/title_link:` options override the config. Entity icons (`icon:` on an entity) and `nav.item icon:` are also Font Awesome 6 (`fa-solid ...`); Tramway's layout links Font Awesome 6 itself (`config.navbar.font_awesome_url`, `''` disables it), and in a host layout add `= tramway_font_awesome_stylesheet` after the `font-awesome` stylesheet tag (`bin/rails g tramway:install` does it and creates the initializer). Do not hardcode the brand in layouts or add your own Font Awesome link for this.
 - Put basic authentication links such as Login and Logout in the navbar when applicable.
 - `with_entities:` only gates the auto-generated items derived from `config.entities`; it never suppresses plugin nav items (`config.plugins` entries always render) and never replaces custom `nav.item` calls — block-provided items are merged alongside whatever `with_entities` produces, not instead of it. When a feature adds custom `nav.left { nav.item ... }` / `nav.right { nav.item ... }` items, pass `with_entities: false` so the auto config.entities items don't mix in unexpectedly with the custom ones.
 - Use Tramway Flash for notifications.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.3.0
+
+- Documented the new Tramway `config.navbar` setting (`title`, `icon`, `title_link`, `font_awesome_url`), available from
+  the Tramway branch `5.0.0.1`: the navbar brand icon and title are set in the initializer, not with CSS hacks or a
+  copied layout; icons are Font Awesome 6 and Tramway's layout links it (`tramway_font_awesome_stylesheet`).
+
 ## 3.2.4
 
 - Dump recipe: a streamed `docker run ... pg_dump` container must use `--log-driver none`; otherwise Docker's
