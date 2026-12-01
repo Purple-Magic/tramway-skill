@@ -171,6 +171,7 @@ Rules:
     - Before adapting `prepare_secrets.rb`, inspect how the current project's Kamal deployment already gets secrets and use that same source for database host/user/password/name.
     - Use Rails credentials paths from the reference project only when the current Kamal setup already uses Rails credentials for those values.
     - Remote dump is created with `kamal app exec -d "$ENVIRONMENT"` and `pg_dump --format=custom --encoding=UTF8 --no-owner`.
+    - When the remote dump runs inside `docker run`, always add `--log-driver none` so Docker does not copy the dump stdout into the container log and fill the server disk.
     - Remote dump is downloaded with `scp`.
     - Local restore uses `pg_restore --clean --if-exists --no-owner` into the development database.
     - The local test database is recreated/migrated after restore, matching the reference flow.

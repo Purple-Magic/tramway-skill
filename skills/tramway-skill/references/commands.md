@@ -235,6 +235,7 @@ Required workflow:
 - Use Rails credentials paths from the reference project only when the current Kamal setup already uses Rails credentials for those values.
 - Environment variables may remain explicit overrides, matching the reference flow.
 - Remote dump is created through `kamal app exec -d "$environment"` with `pg_dump --format=custom --encoding=UTF8 --no-owner`.
+- If the dump runs in a `docker run` container whose stdout is streamed (ssh/scp), always pass `--log-driver none` (with `--rm`). Docker's default `json-file` driver copies the whole dump stdout into the container log under `/var/lib/docker/containers/`, which grows faster than the dump itself and can fill the server disk (`PG::DiskFull`) during the dump.
 - Dump is downloaded with `scp` and restored locally with `pg_restore --clean --if-exists --no-owner`.
 - Restore overwrites the local development database and then recreates/migrates the local test database as in the reference flow.
 - Tell the user that dumping, downloading, and restoring a full deployed database can be very heavy for large databases.

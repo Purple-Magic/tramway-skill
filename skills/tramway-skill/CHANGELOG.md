@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.4
+
+- Dump recipe: a streamed `docker run ... pg_dump` container must use `--log-driver none`; otherwise Docker's
+  json-file log duplicates the dump and fills the server disk.
+
 ## 3.2.3
 
 - The skill now always warns the user to upgrade Ruby to 4.0.10, 3.4.13 or 3.3.14 because of a fixed RCE
