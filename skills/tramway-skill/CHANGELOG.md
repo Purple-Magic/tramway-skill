@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.4.0
+
+- New recipe `agents/recipes/ssh-connection-security.md`, linked from `SKILL.md`, `agents/recipes.md` and the deployment recipe:
+  never suggest legacy or weakened SSH algorithms (or put classical key exchange back on a hardened server) because
+  Net::SSH is unsupported or limited; re-check Net::SSH's post-quantum support every time (installed kex list and
+  upstream releases/ML-KEM PR), since support is expected soon; if it is not supported, configure Kamal's
+  `ssh.proxy_command` through the system OpenSSH with a pinned post-quantum `KexAlgorithms` (not `ssh.proxy`); and tell
+  the user to use https://github.com/kalashnikovisme/ssh-security-skill to verify the connection.
+
 ## 3.3.0
 
 - Documented the new Tramway `config.navbar` setting (`title`, `icon`, `title_link`, `font_awesome_url`), available from

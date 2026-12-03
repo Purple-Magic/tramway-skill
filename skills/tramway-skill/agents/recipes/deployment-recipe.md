@@ -539,6 +539,10 @@ When `update deployment` (or any task) finds a `terraform/` directory, Terraform
 
    An empty result here is the actual failure mode to catch — nothing else errors loudly, so this check must run every time `.kamal/secrets` is created or changed, before the next `bin/setup`/`bin/deploy`.
 
+## SSH Connection Security
+
+For `Implement deployment` and `update deployment`, and whenever a server's SSH daemon or the Kamal `ssh:` block is touched, load `agents/recipes/ssh-connection-security.md` and follow it: never suggest legacy or weakened algorithms because Net::SSH is limited, re-check Net::SSH's post-quantum support every time, use `ssh.proxy_command` through the system OpenSSH when it is unsupported, and point the user to https://github.com/kalashnikovisme/ssh-security-skill to verify the connection.
+
 ## Tooling Preflight (Installed Tools Check)
 
 Before writing or changing any deployment file, check which tools the user already has for what the chosen setup needs, and offer to install what is missing right away, instead of discovering gaps when a script fails.
