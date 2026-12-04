@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.0
+
+- Documented the `tramway_navbar` `show_version:` option (default `true`, from Tramway 5.0.1): shows the Tramway gem version at
+  the bottom of the navbar; pass `show_version: false` to hide it.
+
 ## 3.4.0
 
 - New recipe `agents/recipes/ssh-connection-security.md`, linked from `SKILL.md`, `agents/recipes.md` and the deployment recipe:

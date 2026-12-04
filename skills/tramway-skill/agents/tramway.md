@@ -396,6 +396,7 @@ tramway_title text: 'Title'
   Explicit `tramway_navbar title:/icon:/title_link:` options override the config. Entity icons (`icon:` on an entity) and `nav.item icon:` are also Font Awesome 6 (`fa-solid ...`); Tramway's layout links Font Awesome 6 itself (`config.navbar.font_awesome_url`, `''` disables it), and in a host layout add `= tramway_font_awesome_stylesheet` after the `font-awesome` stylesheet tag (`bin/rails g tramway:install` does it and creates the initializer). Do not hardcode the brand in layouts or add your own Font Awesome link for this.
 - Put basic authentication links such as Login and Logout in the navbar when applicable.
 - `with_entities:` only gates the auto-generated items derived from `config.entities`; it never suppresses plugin nav items (`config.plugins` entries always render) and never replaces custom `nav.item` calls — block-provided items are merged alongside whatever `with_entities` produces, not instead of it. When a feature adds custom `nav.left { nav.item ... }` / `nav.right { nav.item ... }` items, pass `with_entities: false` so the auto config.entities items don't mix in unexpectedly with the custom ones.
+- `show_version:` (default `true`, Tramway 5.0.1+) shows the Tramway gem version at the bottom of the navbar and the mobile menu; pass `show_version: false` to hide it.
 - Use Tramway Flash for notifications.
 - Use Tramway Table for tabular data.
 - Keep `preview: true` as the default for `tramway_row` unless preview is explicitly unwanted.
