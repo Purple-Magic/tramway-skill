@@ -2,6 +2,7 @@
 
 ## 3.5.0
 
+- New recipe `agents/recipes/solid-queue-performance.md`: indexes, cleanup of finished jobs and timeout settings so the Tramway `/jobs` page loads fast (Tramway 5.0.1+).
 - Documented the `tramway_navbar` `show_version:` option (default `true`, from Tramway 5.0.1): shows the Tramway gem version at
   the bottom of the navbar; pass `show_version: false` to hide it.
 
